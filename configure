@@ -609,6 +609,7 @@ configure_host
 target_cxxflags
 target_cflags
 cmodel
+endian
 gcc_checking
 musl_multilib_names
 newlib_multilib_names
@@ -691,6 +692,7 @@ enable_multilib
 with_multilib_generator
 enable_gcc_checking
 with_cmodel
+with_endian
 with_target_cflags
 with_target_cxxflags
 with_host
@@ -1361,6 +1363,7 @@ Optional Packages:
                           --enable-multilib
   --with-cmodel           Select the code model to use when building libc and
                           libgcc [--with-cmodel=medlow]
+  --with-endian           Select the target endianess [--with-endian=little]
   --with-target-cflags    Add extra target flags for C for library code
   --with-target-cxxflags  Add extra target flags for C++ for library code
   --with-host=x86_64-w64-mingw32
@@ -3485,6 +3488,19 @@ else
 
 fi
 
+
+# Check whether --with-endian was given.
+if test "${with_endian+set}" = set; then :
+  withval=$with_endian;
+fi
+
+if test "x$with_endian" != x; then :
+  endian=$with_endian
+
+else
+  endian=little
+
+fi
 
 # Check whether --with-target_cflags was given.
 if test "${with_target_cflags+set}" = set; then :
