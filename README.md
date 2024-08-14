@@ -103,6 +103,15 @@ The musl compiler (riscv64-unknown-linux-musl-) will only be able to target
 The `--enable-multilib` flag therefore does not actually enable multilib support
 for musl libc.
 
+### Big Endian configuration
+
+To build either cross-compiler with support for big endian targets, run the following command:
+
+```
+./configure --prefix=/opt/riscv --with-endian=big
+make (target)
+```
+
 ### Troubleshooting Build Problems
 
 Builds work best if installing into an empty directory.  If you build a
