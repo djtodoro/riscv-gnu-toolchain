@@ -1,0 +1,25 @@
+From 06a45ba7abc77fcd1c9e18e1d3af8e40fd6943b8 Mon Sep 17 00:00:00 2001
+From: Djordje Todorovic <djordje.todorovic@htecgroup.com>
+Date: Wed, 5 Jul 2023 16:15:01 +0200
+Subject: [PATCH] BE patch
+
+---
+ gas/config/tc-riscv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gas/config/tc-riscv.c b/gas/config/tc-riscv.c
+index 5b722263ad8..64375ef792b 100644
+--- a/gas/config/tc-riscv.c
++++ b/gas/config/tc-riscv.c
+@@ -3627,7 +3627,7 @@ md_assemble (char *str)
+ const char *
+ md_atof (int type, char *litP, int *sizeP)
+ {
+-  return ieee_md_atof (type, litP, sizeP, TARGET_BYTES_BIG_ENDIAN);
++  return ieee_md_atof (type, litP, sizeP, target_big_endian);
+ }
+ 
+ void
+-- 
+2.34.1
+

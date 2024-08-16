@@ -1,0 +1,28 @@
+From d46025d4202a48920a4a60ec2eef04717b3e27a9 Mon Sep 17 00:00:00 2001
+From: Djordje Todorovic <djordje.todorovic@htecgroup.com>
+Date: Wed, 5 Jul 2023 16:15:21 +0200
+Subject: [PATCH] BE patch
+
+---
+ sysdeps/riscv/bits/endianness.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/sysdeps/riscv/bits/endianness.h b/sysdeps/riscv/bits/endianness.h
+index 952d08595a..a7142b5d55 100644
+--- a/sysdeps/riscv/bits/endianness.h
++++ b/sysdeps/riscv/bits/endianness.h
+@@ -5,7 +5,10 @@
+ # error "Never use <bits/endianness.h> directly; include <endian.h> instead."
+ #endif
+ 
+-/* RISC-V is little-endian.  */
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+ #define __BYTE_ORDER __LITTLE_ENDIAN
++#else
++#define __BYTE_ORDER __BIG_ENDIAN
++#endif
+ 
+ #endif /* bits/endianness.h */
+-- 
+2.34.1
+

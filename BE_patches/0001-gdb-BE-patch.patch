@@ -1,0 +1,48 @@
+From 76b2190f10fdf8f81cc996cf5fbcab2901ae1856 Mon Sep 17 00:00:00 2001
+From: Djordje Todorovic <djordje.todorovic@htecgroup.com>
+Date: Wed, 5 Jul 2023 16:15:13 +0200
+Subject: [PATCH] BE patch
+
+---
+ gas/config/tc-riscv.c | 2 +-
+ gdb/riscv-tdep.c      | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/gas/config/tc-riscv.c b/gas/config/tc-riscv.c
+index bb5f6e4aedd..a5df0f15466 100644
+--- a/gas/config/tc-riscv.c
++++ b/gas/config/tc-riscv.c
+@@ -3315,7 +3315,7 @@ md_assemble (char *str)
+ const char *
+ md_atof (int type, char *litP, int *sizeP)
+ {
+-  return ieee_md_atof (type, litP, sizeP, TARGET_BYTES_BIG_ENDIAN);
++  return ieee_md_atof (type, litP, sizeP, target_big_endian);
+ }
+ 
+ void
+diff --git a/gdb/riscv-tdep.c b/gdb/riscv-tdep.c
+index 886996ce5b7..f61e7553cb1 100644
+--- a/gdb/riscv-tdep.c
++++ b/gdb/riscv-tdep.c
+@@ -1656,7 +1656,6 @@ ULONGEST
+ riscv_insn::fetch_instruction (struct gdbarch *gdbarch,
+ 			       CORE_ADDR addr, int *len)
+ {
+-  enum bfd_endian byte_order = gdbarch_byte_order_for_code (gdbarch);
+   gdb_byte buf[8];
+   int instlen, status;
+ 
+@@ -1677,7 +1676,8 @@ riscv_insn::fetch_instruction (struct gdbarch *gdbarch,
+ 	memory_error (TARGET_XFER_E_IO, addr + 2);
+     }
+ 
+-  return extract_unsigned_integer (buf, instlen, byte_order);
++  /* RISC-V Specification states instructions are always little endian */
++  return extract_unsigned_integer (buf, instlen, BFD_ENDIAN_LITTLE);
+ }
+ 
+ /* Fetch from target memory an instruction at PC and decode it.  This can
+-- 
+2.34.1
+
